@@ -1603,7 +1603,7 @@ dependencies = [
 
 [[package]]
 name = "sbert"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "criterion",
  "log",
