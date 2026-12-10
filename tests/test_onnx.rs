@@ -127,6 +127,12 @@ mod tests {
     /// text i (padding must not leak across rows, order restore must be
     /// correct). Checked with descending-length inputs so the length sort
     /// actually permutes.
+    ///
+    /// Tolerance, not bit-exactness: on a CUDA EP build the batched and
+    /// solo forwards take different GPU kernels (batch-4 vs batch-1
+    /// tilings), so FP reduction order differs — ~3.5e-5 observed on an
+    /// RTX 3090. 1e-3 still fails loudly on a genuinely misrouted row
+    /// (a real indexing bug drifts by order 1).
     #[test]
     fn test_batch_row_equals_solo_embedding() {
         let Some(home) = require_checkpoint("distiluse-base-multilingual-cased") else {
@@ -142,7 +148,7 @@ mod tests {
                 .map(|(x, y)| (x - y).abs())
                 .fold(0.0f32, f32::max);
             assert!(
-                max_diff < 1e-5,
+                max_diff < 1e-3,
                 "sentence {}: batched vs solo max abs diff {}",
                 i,
                 max_diff

@@ -21,6 +21,10 @@ torch = ["dep:tch", "dep:torch-sys", "dep:rust-bert", "rust-bert/libtorch", "rus
 # modules). No libtorch anywhere in the graph; onnxruntime is located at
 # RUNTIME via ORT_DYLIB_PATH (manual setup — see README).
 onnx = ["dep:rust-bert", "rust-bert/onnx", "dep:ort", "dep:ndarray"]
+# CUDA execution provider on top of `onnx` (rust-bert/onnx-cuda). `ort`
+# stays load-dynamic — this only compiles in the EP registration; the
+# provider dylib is still resolved at runtime beside ORT_DYLIB_PATH.
+onnx-cuda = ["onnx", "rust-bert/onnx-cuda"]
 # docs.rs: skip libtorch linking when building documentation.
 doc-only = ["torch", "tch/doc-only"]
 
